@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "thompson_group",
+  "project_id": "cd761768-8023-4dd5-9119-49b91f41d967"
+}
