@@ -1,0 +1,16 @@
+\section{Numerical Display Layer}
+
+The optional numerical layer projects exact projective objects to values useful
+for plotting and debugging.  It does not define equality, continuity, cyclic
+order, breakpoint membership, determinant normalization, or any group law.
+Those decisions remain exact and domain-mediated.
+
+The public functions convert already-constructed objects: projective points,
+\texttt{PSL2Element} matrices, cyclic partitions, and
+\texttt{PiecewiseProjectiveMap} data.  The default embedding is
+\texttt{Float64}, which serves the current \texttt{ZZ} model.  Algebraic-number
+experiments must pass an explicit embedding function.
+
+The regression tests include a collapsing embedding that gives distinct exact
+points the same numerical value.  This records the intended boundary:
+numerical output is display data, not mathematical evidence.

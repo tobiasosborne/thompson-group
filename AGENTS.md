@@ -26,7 +26,7 @@ such as `PRD.md`, `GLOSSARY.md`, `CONVENTIONS.md`,
 substantive mathematical claims until the relevant ground-truth source and
 definition/convention files exist.
 
-## The Two Laws
+## The Three Laws
 
 **Law 1 - Ground truth before claims.** No definition, theorem, relation,
 presentation, normal form, example, computation, proof sketch, or literature
@@ -41,7 +41,14 @@ at minimum, the model of `F`/`T`, composition order, generator names,
 tree-pair conventions, interval/circle conventions, and any chosen normal
 form.
 
-If a fast path conflicts with either law, follow the law.
+**Law 3 - Literate code is mandatory.** All code is part of the research
+record. Every source, test, and script file must state its mathematical or
+workflow purpose, cite the local source/report shard/convention it implements,
+and expose the invariant being checked. Nontrivial mathematical routines must
+be written so the code, comments, names, and tests form a readable derivation,
+not an opaque implementation.
+
+If a fast path conflicts with any law, follow the law.
 
 ## Rules
 
@@ -114,23 +121,27 @@ If a fast path conflicts with either law, follow the law.
       not available, leave an explicit review note or ask the user before
       treating it as settled.
 
-11. **Maintain research memory.** Use `RESEARCH_NOTES.md` for open questions,
-    source-acquisition queues, and unresolved conflicts. Use `docs/worklog/`
-    or `WORKLOG.md` for session-level discoveries that a future agent would
-    need but cannot infer from the diff.
+11. **Maintain the research report.** Record every substantive finding in
+    `report.tex`, using `\input{report/NN-*.tex}` shards. The report check is
+    part of local CI via `scripts/check_report.sh`; the all-up local gate is
+    `scripts/check_all.sh`. Use `RESEARCH_NOTES.md` for open questions or
+    acquisition gaps and `docs/worklog/` or `handoff/` for session memory;
+    include bead IDs when relevant.
 
 12. **Keep files shardable and indexed.** Target roughly 200 lines per file,
-    including worklogs, handoffs, notes, source manifests, and generated
-    reports. When a file would grow past that target, split it into numbered
-    shards and maintain a short index file that explains ordering, scope, and
-    where the newest entry belongs. Prefer `docs/worklog/NNN-*.md` plus
-    `docs/worklog/README.md`, and `handoff/NNN-*.md` plus
-    `handoff/README.md`, over monolithic logs.
+    including report shards, worklogs, handoffs, notes, source manifests, and
+    generated reports. Split growing files into numbered shards with a short
+    index. Prefer `docs/worklog/NNN-*.md` and `handoff/NNN-*.md`.
 
-13. **Use persistent issue tracking once configured.** Prefer `bd` (beads) for
-    work that should outlive the conversation. Do not use ad hoc markdown TODO
-    lists for persistent project state. Never run `bd init --force` unless the
-    user explicitly asks; it can destroy issue state.
+13. **Track work with Beads.** This repo uses `bd` (beads), initialized by
+    `bd init`, for persistent work tracking. At session start, run `bd status`
+    and `bd ready` when planning work. Create or claim a bead for work that
+    should outlive the current prompt; close it when done, or leave a note with
+    the blocker. Reference bead IDs in worklogs and handoffs. Do not maintain
+    persistent project state in ad hoc markdown TODO lists. Do not run multiple
+    `bd` commands in parallel; the embedded backend uses an exclusive lock. Do
+    not rerun `bd init` or use `bd init --force` unless the user explicitly
+    asks; for recovery or a fresh clone, prefer `bd bootstrap`.
 
 14. **No GitHub CI or remote automation by default.** The inherited project
     convention is local validation, not noisy remote workflows. Do not add
@@ -169,11 +180,11 @@ Watch these before writing claims:
 
 ## Layout
 
-Use the existing layout: root project files, `references/` for local sources,
-`notes/` for mathematical notes, `docs/worklog/` for session memory,
-`handoff/` for cross-session handoffs, and `src/`, `test/`, `scripts/` only
-after a toolchain is chosen. Add `README.md` index files when a directory gets
-sharded.
+Use the existing layout: root project files, `report.tex` plus `report/`
+shards, `references/` for local sources, `notes/` for mathematical notes,
+`docs/worklog/` for session memory, `handoff/` for cross-session handoffs, and
+`src/`, `test/`, `scripts/` only after a toolchain is chosen. Add `README.md`
+index files when a directory gets sharded.
 
 ## Validation Gates
 
@@ -186,54 +197,8 @@ Name the gates you actually ran in the handoff:
 - **C - Computation:** scripts/tests check the claim against known examples or
   invariants.
 - **R - Review:** independent review or explicit user review for core claims.
-- **B - Build:** relevant build/test/typecheck commands pass.
+- **B - Build:** relevant build/test/typecheck commands pass; for computation,
+  prefer `scripts/check_all.sh`.
 
 If a required gate cannot be run, say so directly and explain the residual
 risk.
-
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
-## Beads Issue Tracker
-
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
-
-### Quick Reference
-
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
-
-### Rules
-
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
-
-## Session Completion
-
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   bd dolt push
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-<!-- END BEADS INTEGRATION -->

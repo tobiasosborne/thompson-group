@@ -1,0 +1,19 @@
+\section{Domain Interface}
+
+The exact domain interface for \texttt{thompson-group-pnk.4} is implemented in
+\texttt{src/domain.jl} and documented in
+\texttt{docs/design/002-domain-interface.md}. The interface fixes the
+operations that later layers may assume: coefficient and fraction types, exact
+zero and one, determinant and inverse for \(2 \times 2\) matrices, projective
+matrix normalization modulo the center, projective pair normalization, matrix
+comparison modulo the projective center, projective point comparison, and
+breakpoint membership.
+
+The default methods throw \texttt{DomainInterfaceError}, except
+\texttt{exact\_equal}, which defaults to Julia equality. The tests define a
+private rational domain to verify the interface without claiming that the
+production \(\mathbb Z\) domain has been implemented.
+
+The interface was extended during \texttt{thompson-group-pnk.7} with
+\texttt{normalize\_psl2\_matrix}, because sign-invariant equality and hashing
+for projective matrix classes need a domain-owned canonical representative.

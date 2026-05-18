@@ -1,0 +1,43 @@
+\section{\texorpdfstring{$Q(\sqrt{5})$ Second Backend}{Qsqrt5 Second Backend}}
+
+Bead \texttt{thompson-group-6gp.4} adds a second exact quadratic-field
+backend for the generic \texttt{NumberFieldDomain} contract.  The point of
+the backend is to exercise a different integral-basis shape from
+\texttt{Qsqrt2}: for \(K=\mathbb Q(\sqrt5)\) it uses
+\(\phi=(1+\sqrt5)/2\) and the basis \((1,\phi)\).  Milne's quadratic
+ring-of-integers example gives this basis for square-free
+\(m\equiv 1\pmod 4\), and the project ground-truth shard records the same
+source
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Example 2.41; \texttt{report/26-algebraic-number-ground-truth-ok.tex}).
+
+The implementation is in \texttt{src/q\_sqrt5\_domain.jl},
+\texttt{src/q\_sqrt5\_order.jl}, and
+\texttt{src/q\_sqrt5\_breakpoints.jl}.  Elements are stored as
+\(a+b\phi\); the arithmetic relation is \(\phi^2=\phi+1\).  Consequently
+\[
+ (a,b)(c,d)=(ac+bd,ad+bc+bd),\qquad
+ N(a+b\phi)=a^2+ab-b^2,
+\]
+and the inverse of a nonzero element is
+\[
+ (a+b\phi)^{-1}=\frac{(a+b)-b\phi}{a^2+ab-b^2}.
+\]
+
+The order and breakpoint policies remain explicit.  \texttt{PositiveSqrt5Order}
+uses the positive real embedding and compares signs exactly through
+\[
+ 2(a+b\phi)=(2a+b)+b\sqrt5,
+\]
+with no floating-point comparisons.  \texttt{ExplicitQsqrt5Breakpoints} is
+only a finite caller-supplied whitelist of normalized projective points.
+
+The checked fixtures in \texttt{test/q\_sqrt5\_domain\_test.jl},
+\texttt{test/q\_sqrt5\_order\_test.jl},
+\texttt{test/q\_sqrt5\_breakpoints\_test.jl}, and
+\texttt{test/q\_sqrt5\_psl2\_fixtures\_test.jl} exercise exact arithmetic,
+the ring-of-integers basis behavior, determinant-one matrix rejection,
+center normalization, product/action compatibility, inverse action, exact
+positive-embedding order, and explicit breakpoint membership.  These tests
+are contract checks for a second backend; they are not a theorem about a
+canonical \(\mathrm{PPSL}(2,\mathcal O_K)\).

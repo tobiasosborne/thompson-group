@@ -1,0 +1,33 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ Compose Specialization}{Q(sqrt2) Compose Specialization}}
+
+Bead \texttt{thompson-group-87x.7} resolves the immediate computational
+blocker for identity composition in the \texttt{Qsqrt2} piecewise-map
+fixture. Before this change, a fresh Julia process reached the generic
+\texttt{compose} path but spent about 26 seconds in compilation for
+\[
+\texttt{compose(fixture.map, identity\_map)}.
+\]
+The issue was implementation specialization, not a failed algebraic identity.
+
+The group-operation helpers now avoid tuple-heavy inference inside the hot
+path. They use runtime vectors while computing common refinements, refined
+piece lists, coalesced maps, inverses, equality, and composition, converting
+back to tuples only at the existing \texttt{PiecewiseProjectiveMap}
+constructor boundary. They also mark generic map and partition arguments with
+\texttt{Base.@nospecialize}. This keeps the exact semantics unchanged while
+reducing first-call specialization for deeply parameterized \texttt{Qsqrt2}
+fixtures.
+
+The executable fixture now checks both identity laws:
+\[
+\texttt{fixture.map * identity\_map == fixture.map},
+\qquad
+\texttt{identity\_map * fixture.map == fixture.map}.
+\]
+The finite breakpoint whitelist was extended by \(-\sqrt{2}\) and \(-1\),
+in addition to the already present \(-1-\sqrt{2}\), because these are the
+extra preimages needed when composing the identity after translation.
+
+The local gate \texttt{scripts/check\_all.sh} passes with these assertions.
+This remains a finite computational check: it does not prove a canonical
+closed breakpoint theory for \(\operatorname{PPSL}(2,O_K)\).

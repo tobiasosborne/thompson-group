@@ -3,3 +3,12 @@
 .dolt/
 *.db
 .beads-credential-key
+
+# LaTeX build artifacts
+build/
+
+# Local scholarly source archive. Keep these files on disk for research, but
+# do not publish PDFs, source bundles, or extracted source text in public repos.
+references/papers/
+references/source/
+references/text/

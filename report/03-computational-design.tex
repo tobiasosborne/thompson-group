@@ -1,0 +1,52 @@
+\section{Computational Design}
+
+The design for \texttt{thompson-group-pnk.1} is recorded in
+\texttt{docs/design/001-computational-ppsl2-representation.md}. Its central
+decision is to make the arithmetic, order, and breakpoint choices explicit in
+a domain policy. The remaining structures are then parametric over that
+policy:
+\[
+\texttt{DomainPolicy}
+\to \texttt{ProjectivePoint}
+\to \texttt{PSL2Element}
+\to \texttt{CyclicPartition}
+\to \texttt{PiecewiseProjectiveMap}.
+\]
+
+This keeps the \(\mathbb Z\) base case separate from the future
+algebraic-number-field case. For \(\mathbb Z\), coefficients are integral,
+affine projective points are rational, and the breakpoint policy is
+\(\mathbb Q \cup \{\infty\}\). For number fields, the design intentionally
+does not provide defaults for the breakpoint set or order policy.
+
+All semantic checks are exact: determinant-one validation, projective point
+equality, matrix equality modulo the projective center, continuity at
+breakpoints, and equality of piecewise maps. Numerical embeddings may be used
+only for display, debugging, or an explicitly declared order policy.
+
+The core algorithms are common-refinement algorithms. Composition of
+\(f \circ g\) refines the source partition of \(g\) by pulling back
+breakpoints of \(f\) through the active pieces of \(g\). Equality compares the
+two maps after a common source refinement. Inversion maps source intervals to
+image intervals and attaches inverse matrices.
+
+The first test suite should cover exact projective equality, handling of
+\(\infty\), Fossas's generators \(a\) and \(b\), rejection of discontinuous
+piecewise maps, identity and inverse laws, equality after refinement, and
+Fossas's piecewise preimage of the classical \(B\) generator.
+
+\subsection{Vocabulary Contract}
+
+The implementation vocabulary is fixed before code begins:
+\texttt{DomainPolicy}, \texttt{ProjectivePoint}, \texttt{PSL2Element},
+\texttt{CyclicPartition}, and \texttt{PiecewiseProjectiveMap}. The future
+generalization vocabulary is \texttt{BreakpointPolicy} and
+\texttt{EmbeddingOrderPolicy}. These names are recorded in \texttt{GLOSSARY.md}
+and \texttt{CONVENTIONS.md}. Alternate names should not be introduced without
+updating those files and this report.
+
+The phrase ``homogeneous projective point'' means the exact pair
+\((x,y)\), not a floating affine coordinate. The phrase ``projective center
+equivalence'' means matrix equality after quotienting by the relevant scalar
+center; in the base \(PSL_2(\mathbb Z)\) case this identifies a matrix with
+its negative.

@@ -1,0 +1,25 @@
+\section{Cyclic Partitions}
+
+\texttt{CyclicPartition} stores a finite breakpoint set and enumerates the
+corresponding cyclic intervals of \(RP^1\).  Breakpoints are first normalized
+as \texttt{ProjectivePoint}s and then sorted by the active domain order.
+
+For \texttt{ZZDomain}, the order is rational order with \(\infty\) last.  Thus
+the ordered list
+\[
+  -1,\ 0,\ 1,\ \infty
+\]
+gives the intervals
+\[
+  [-1,0),\ [0,1),\ [1,\infty),\ [\infty,-1).
+\]
+The last interval is the cyclic wrap interval.
+
+The endpoint convention used for interval lookup is left-closed and
+right-open: a breakpoint belongs to the interval that starts at that
+breakpoint.  This convention is computational only.  A valid piecewise
+projective map will still have to prove that adjacent pieces agree at shared
+breakpoints.
+
+Refinement is implemented by merging additional breakpoints into a partition,
+removing duplicates, and resorting under the same domain order.

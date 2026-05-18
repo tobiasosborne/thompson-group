@@ -1,0 +1,20 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ Positive Embedding Order}{Qsqrt2 Positive Embedding Order}}
+
+Bead \texttt{thompson-group-87x.3} adds the first explicit order policy for
+the guiding number-field example.  The policy is named
+\texttt{PositiveSqrt2Order}; it realizes the design choice in
+\texttt{docs/design/014-q-sqrt2-domain.md} that the first embedding sends
+\(\sqrt{2}\) to the positive real square root.
+
+The implementation does not use floating-point comparison.  For an affine
+difference \(a+b\sqrt{2}\) with rational \(a,b\), the sign is decided exactly:
+same-sign coefficients are immediate, and opposite-sign coefficients are
+resolved by comparing \(a^2\) with \(2b^2\).  Projective infinity keeps the
+existing interval convention used by \texttt{ZZDomain}: finite points compare
+before infinity.
+
+This shard still leaves breakpoint membership undefined.  A
+\texttt{NumberFieldDomain(Qsqrt2Backend(); order\_policy =
+PositiveSqrt2Order(), ...)} can now sort projective points, but it is not yet a
+piecewise group domain until the separate breakpoint-policy bead supplies an
+explicit admissibility rule.

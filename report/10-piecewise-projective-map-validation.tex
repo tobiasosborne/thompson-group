@@ -1,0 +1,21 @@
+\section{Piecewise Projective Map Validation}
+
+\texttt{PiecewiseProjectiveMap} pairs a \texttt{CyclicPartition} with one
+\texttt{PSL2Element} for each cyclic interval.  The constructor performs the
+first map-level validation checks.
+
+The required piece count is the interval count.  Every piece must use the same
+domain as the partition.  Continuity is checked at every breakpoint by
+comparing the value from the previous interval piece with the value from the
+piece starting at that breakpoint.
+
+The constructor also computes the image breakpoint sequence.  The images must
+be distinct and must occur in the same cyclic order as the sorted image
+partition, up to cyclic rotation.  This is an exact combinatorial orientation
+check; it rejects folds of the breakpoint circle without using numerical
+sampling.
+
+This layer also defines point application by locating the source interval
+with the partition endpoint convention and applying the corresponding
+projective matrix.  The continuity check makes breakpoint values
+side-independent.

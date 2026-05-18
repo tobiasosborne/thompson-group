@@ -1,0 +1,20 @@
+\section{Julia Scaffold}
+
+The package scaffold for \texttt{thompson-group-pnk.3} is now present. The
+root package files are \texttt{Project.toml}, \texttt{src/ThompsonGroup.jl},
+and \texttt{test/runtests.jl}.
+
+The scaffold intentionally implements no group arithmetic yet. It only exposes
+metadata and the agreed vocabulary from the design stage:
+\texttt{DomainPolicy}, \texttt{ProjectivePoint}, \texttt{PSL2Element},
+\texttt{CyclicPartition}, \texttt{PiecewiseProjectiveMap},
+\texttt{BreakpointPolicy}, and \texttt{EmbeddingOrderPolicy}.
+
+The initial Julia test gate is:
+\[
+\texttt{julia --project=. -e 'using Pkg; Pkg.test()'}.
+\]
+
+The expected status for this stage is \texttt{:scaffold}. Exact semantics are
+required for future implementation, and numerical semantics are explicitly not
+authoritative.

@@ -1,0 +1,42 @@
+\section{\texorpdfstring{$\mathrm{PSL}_2(\mathcal O_K)$ Breakpoint Closure}{PSL2OK Breakpoint Closure}}
+
+Bead \texttt{thompson-group-6gp.5} analyzes candidate breakpoint policies
+for piecewise \(\mathrm{PSL}_2(\mathcal O_K)\) maps without promoting any of
+them to a Thompson-like theorem.  The exact matrix-action layer is already
+settled by the generic contract in
+\texttt{notes/004-generic-psl2-domain-contract-proof.md}; the missing data is
+the breakpoint, topology, and finite-combinatorial layer.
+
+The conservative conclusion is that finite explicit whitelists are useful
+for computation but are not action-closed unless the required image points
+are inserted.  The new tests in
+\texttt{test/q\_sqrt2\_breakpoints\_test.jl} and
+\texttt{test/q\_sqrt5\_breakpoints\_test.jl} check this directly with the
+translation matrix \([1\ 1;0\ 1]\): a whitelist containing \(1\) but not \(2\)
+accepts the seed point and rejects its translated image, while the enlarged
+whitelist accepts the image.
+
+The algebraically safest closed candidate is all homogeneous
+\(\mathbb P^1(K)\) under an explicitly chosen real embedding/order policy.
+The determinant-one action preserves this set by the local proof contract,
+but this does not supply a finite Thompson-like subdivision model, circle
+topology, or analogue of the Farey--Minkowski mechanism.
+
+Blunck--Havlicek's \(\mathbb P(\mathcal O_K)\) is source-backed as the
+projective line over the ring: it is the
+\(\mathrm{GL}_2(\mathcal O_K)\)-orbit of \(\mathcal O_K(1,0)\), and over the
+commutative ring \(\mathcal O_K\) admissible and unimodular coordinates
+coincide
+(\texttt{references/source/BlunckHavlicek2000-projective-representations-I-arxiv-source.tex.gz},
+lines 188--226).  Their functoriality proposition is compatible with
+\(\mathrm{GL}_2\) actions
+(\texttt{references/source/BlunckHavlicek2000-projective-representations-I-arxiv-source.tex.gz},
+lines 379--404).  This gives an algebraic projective-line candidate, not an
+ordered circle under one embedding by itself.
+
+Orbit closure of a finite seed under the chosen determinant-one action is
+invariant by construction, but discreteness, density, local finiteness, and
+finite subdivision behavior remain open.  Arithmetic-boundary or cusp
+policies are marked source-needed: the local Morris and Milne sources ground
+arithmetic-group and embedding notation, but not a breakpoint theorem for
+piecewise \(\mathrm{PSL}_2(\mathcal O_K)\) maps.

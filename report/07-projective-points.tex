@@ -1,0 +1,23 @@
+\section{Projective Points}
+
+The first geometric implementation layer is \texttt{ProjectivePoint}.  A
+point is represented by a nonzero homogeneous pair \((x:y)\), interpreted as
+\(x/y\) for \(y \ne 0\) and as \(\infty\) for \(y=0\).
+
+Construction is domain-mediated.  The constructor calls
+\texttt{normalize\_projective\_pair} and stores the returned coordinates.  In
+the \(\mathbb{Z}\) base domain this makes projective coordinates elements of
+\(\mathbb{Q}\), represented exactly as \texttt{Rational\{BigInt\}}.
+
+Equality is projective equality, not raw tuple equality:
+\[
+  (x_1:y_1) = (x_2:y_2)
+  \quad\Longleftrightarrow\quad
+  x_1 y_2 = x_2 y_1.
+\]
+The comparison is routed through \texttt{exact\_equal}; this keeps the
+interface ready for algebraic-number domains where equality may require a
+canonical representation.
+
+The base tests cover affine construction, infinity, normalization, hashing,
+and ordering through the \texttt{ZZDomain} policy.

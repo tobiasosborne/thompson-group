@@ -1,0 +1,49 @@
+\section{\texorpdfstring{$H4$ Generator Action Figures}{H4 Generator Action Figures}}
+
+Bead \texttt{thompson-group-yx3.5} adds deterministic before/after figures
+for the two q=4 Hecke generators fixed in
+\texttt{report/33-h4-conventions-generators.tex}:
+\[
+  S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+  \qquad
+  T=\begin{pmatrix}1&\sqrt2\\0&1\end{pmatrix}.
+\]
+The geometric background is exactly the display convention from
+\texttt{report/35-h4-tessellation-tikz.tex}: exact q=4 H4 tile vertices are
+computed in the upper-half-plane/projective model first, and only then
+sampled numerically through Short--Walker's \(\psi_4\) disk map.
+
+The script
+\texttt{scripts/generate\_h4\_generator\_actions.jl} applies the existing
+\(\mathrm{PSL}_2\)-action code to the base tile
+\[
+  \infty,\quad 0,\quad \frac{\sqrt2}{2},\quad \sqrt2.
+\]
+The checked exact image vertices are
+\[
+  S(P)=\left(0,\infty,-\sqrt2,-\frac{\sqrt2}{2}\right),
+  \qquad
+  T(P)=\left(\infty,\sqrt2,\frac{3\sqrt2}{2},2\sqrt2\right),
+\]
+with the order inherited from the ordered base tile \(P\). These equalities
+are asserted in
+\texttt{test/h4\_generator\_actions\_tikz\_test.jl}; the TikZ paths are
+display data derived after this exact computation.
+
+\begin{figure}[ht]
+\centering
+\input{report/figures/h4-generator-actions.tikz}
+\caption{Before/after \(\psi_4\)-disk displays for the sourced H4 generators
+\(S\) and \(T\). Each panel uses the same gray q=4 tessellation context from
+the previous shard; teal marks the base tile and orange marks its exact image
+under the named generator. This is an example of the H4 action on the sourced
+tessellation display, not a theorem about PPH4 or ambient
+\(\mathrm{PSL}_2(\mathbb Z[\sqrt2])\).}
+\end{figure}
+
+The generated asset is
+\begin{center}
+\small\texttt{report/figures/h4-generator-actions.tikz}.
+\end{center}
+It is checked into the repo and reproduced by \texttt{scripts/check\_all.sh}
+beside the earlier tessellation asset.

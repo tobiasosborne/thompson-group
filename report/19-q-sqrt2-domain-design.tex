@@ -1,0 +1,16 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ Domain Design}{Qsqrt2 Domain Design}}
+
+The next implementation track uses \(Q(\sqrt{2})\) as a guiding example for
+piecewise projective algebraic-number experiments.  The design shard is
+\texttt{docs/design/014-q-sqrt2-domain.md}.
+
+Elements are represented exactly in the basis \(1,\sqrt{2}\).  Integral
+coefficients use pairs of integers, and fraction-field elements use pairs of
+rationals.  The matrix and projective methods remain exact: determinant,
+inverse, equality, center representatives, and projective normalization do not
+use numerical embeddings.
+
+The important guardrail is unchanged.  The domain must be built with explicit
+order and breakpoint policies.  The positive real embedding of \(\sqrt{2}\)
+will be an explicit order policy, and the first breakpoint policy will be
+experimental rather than a sourced analogue of \(P_{\mathbb{Z}}\).

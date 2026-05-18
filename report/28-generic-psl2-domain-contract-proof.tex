@@ -1,0 +1,55 @@
+\section{Generic \texorpdfstring{$\mathrm{PSL}_2$}{PSL2} Domain Contract Proof}
+
+Bead \texttt{thompson-group-6gp.3} resolves the exact-action conjecture from
+\texttt{notes/003-psl2-ok-exact-action-conjectures.md} at the level of a
+conditional project proof contract.  The theorem is deliberately generic:
+any \texttt{NumberFieldDomain} backend that supplies a commutative coefficient
+domain, its fraction field, exact determinant and inverse operations,
+projective normalization, determinant-one rejection, and exact scalar-center
+normalization/equivalence gives exact homogeneous projective action for the
+represented determinant-one matrices.  When the backend normalization or
+equivalence implements the scalar-center quotient, those representatives are
+well-defined determinant-one matrix classes modulo that center; this quotient
+is not automatic in the generic layer.
+
+The proof is local algebra.  For a matrix
+\[
+A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}, \qquad ad-bc=1,
+\]
+commutativity gives
+\[
+A^{-1}=\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}.
+\]
+Therefore \(A\) has zero kernel on the fraction-field vector space, so it
+sends every nonzero homogeneous pair to another nonzero pair.  Linearity shows
+that scalar-equivalent representatives have scalar-equivalent images.  Direct
+expansion of \(A(B(x,y))\) gives the usual matrix product formula, matching
+\texttt{src/psl2\_element.jl:24-32}; hence \((A B)p=A(Bp)\) under the
+repository convention that \texttt{left * right} means \texttt{left} after
+\texttt{right}.  The inverse formula then gives inverse-action compatibility.
+Finally, a determinant-one scalar matrix \(uI\) acts as
+\((x,y)\mapsto (ux,uy)\), so it is trivial on homogeneous projective classes,
+and centrality makes multiplication well-defined for any backend that
+implements this scalar-center identification by normalization or exact
+equivalence.
+
+The formal boundary is recorded in
+\texttt{notes/004-generic-psl2-domain-contract-proof.md}.  The generic code
+calls are fixed by \texttt{src/domain.jl:12-25},
+\texttt{src/number\_field\_domain.jl:29-43},
+\texttt{src/projective\_point.jl:6-20}, and
+\texttt{src/psl2\_element.jl:5-62}.  The checked concrete instance is
+\texttt{Qsqrt2}, whose exact arithmetic and normalization operations are in
+\texttt{src/q\_sqrt2\_domain.jl:13-162}.
+
+The executable check added for this proof is the
+\texttt{Qsqrt2 exact PSL2 domain contract checks} testset in
+\texttt{test/q\_sqrt2\_psl2\_fixtures\_test.jl}.  It checks product/action
+compatibility, inverse action, scalar-center action, center-normalized
+equality, and determinant-one rejection on nontrivial matrices and projective
+points including \(\infty\).
+
+This section does not define or prove any Thompson-like
+\(\operatorname{PPSL}(2,\mathcal O_K)\) theorem.  Breakpoints, topology,
+circle/interval structure, and finite combinatorics remain separate open
+choices.

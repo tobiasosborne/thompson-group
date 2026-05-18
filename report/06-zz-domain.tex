@@ -1,0 +1,24 @@
+\section{\texorpdfstring{$\mathbb Z$}{Z} Domain}
+
+The production base domain for \texttt{thompson-group-pnk.5} is
+\texttt{ZZDomain}, implemented in \texttt{src/zz\_domain.jl}. It uses exact
+\texttt{BigInt} matrix coefficients and \texttt{Rational\{BigInt\}} affine
+projective coordinates.
+
+Until the later typed layers land, matrices are represented by four-tuples
+\((a,b,c,d)\) and projective points by homogeneous pairs \((x,y)\).
+Determinants, inverses, projective normalization, center normalization and
+equivalence, ordering, and breakpoint membership all run through the domain
+interface.
+
+For projective matrix classes, \texttt{ZZDomain} orients the sign by making
+the first nonzero matrix entry positive.  This gives the base implementation a
+canonical representative modulo \(\pm I\).
+
+The current ordering convention is rational order with \(\infty\) placed last.
+This is an implementation convention for the base tuple representation; future
+cyclic-partition code must still make endpoint and cyclic-order choices
+explicit.
+
+For the base case, breakpoint membership is exactly
+\(\mathbb Q \cup \{\infty\}\), matching the current `PZ` convention.

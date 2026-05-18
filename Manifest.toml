@@ -1,0 +1,10 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.5"
+manifest_format = "2.0"
+project_hash = "7aa00e8e4a6542c7773cf842cd3e39176f050bf0"
+
+[[deps.ThompsonGroup]]
+path = "."
+uuid = "61da218f-85e6-4294-b65a-b38f10c0b28f"
+version = "0.1.0"

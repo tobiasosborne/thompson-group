@@ -1,0 +1,20 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ Explicit Breakpoints}{Qsqrt2 Explicit Breakpoints}}
+
+Bead \texttt{thompson-group-87x.4} adds a conservative breakpoint policy for
+the guiding number-field example.  The public policy
+\texttt{ExplicitQsqrt2Breakpoints} stores a finite whitelist of projective
+coordinate pairs over \(\mathbb{Q}(\sqrt{2})\), normalized exactly in the same
+affine/infinity convention as the domain layer.
+
+The policy is intentionally not a proposed analogue of \texttt{PZ}.  Its
+membership predicate is exact finite-set membership after normalization, and
+it is available only with the explicit positive embedding order
+\texttt{PositiveSqrt2Order}.  This lets \texttt{CyclicPartition} sort and
+validate selected \(Q(\sqrt{2})\)-points while keeping the unresolved
+breakpoint-set question visible.
+
+The tests cover allowed points, algebraically equivalent representatives,
+rejection of unlisted points, construction of cyclic partitions from allowed
+points, and failure for an unsupported order policy.  Thus the implementation
+supports controlled experiments without making a canonical algebraic
+Thompson-group claim.

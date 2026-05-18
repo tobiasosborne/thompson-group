@@ -1,0 +1,22 @@
+\section{Piecewise Group Operations}
+
+The group-operation layer implements common refinement, map refinement,
+composition, inverse, equality on refinements, and coalescing of adjacent
+equal pieces.
+
+Composition follows the convention that \texttt{left * right} means
+\texttt{left} after \texttt{right}.  To compose \(f \circ g\), the source
+partition begins as the source partition of \(g\).  Each breakpoint of \(f\)
+is pulled back through each piece of \(g\), and the preimage is kept exactly
+when it lies in that piece's source interval.  On each refined interval, the
+new projective matrix is the product of the selected \(f\)-piece and
+\(g\)-piece.
+
+The inverse map uses the image partition computed during validation.  If a
+source interval maps from breakpoint \(p_i\) to \(p_{i+1}\), then the inverse
+matrix is attached to the image interval starting at the image of \(p_i\).
+
+Equality is refinement-based: two maps are equal when their pieces agree on a
+common source refinement.  Coalescing removes breakpoints whose adjacent
+pieces are equal; a global projective map can therefore be represented with a
+single cyclic breakpoint.

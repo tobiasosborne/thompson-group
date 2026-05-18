@@ -1,0 +1,24 @@
+\section{\texorpdfstring{Exact $Q(\sqrt{2})$ Domain}{Exact Qsqrt2 Domain}}
+
+Bead \texttt{thompson-group-87x.2} implements the first concrete
+algebraic-number-field arithmetic layer.  The code adds
+\texttt{Qsqrt2Backend}, \texttt{Qsqrt2Integer}, and
+\texttt{Qsqrt2Element}; the last two represent \(a+b\sqrt{2}\) in the bases
+fixed by \texttt{docs/design/014-q-sqrt2-domain.md}.
+
+All accepted equality, determinant, inverse, projective normalization, and
+matrix-center operations are exact.  Matrix entries for \(\mathrm{PSL}_2\)
+elements are required to lie in the explicit coefficient order
+\texttt{Zsqrt2}; projective coordinates are normalized into the fraction
+field.  The inverse formula uses
+\[
+  (a+b\sqrt{2})^{-1}
+  =
+  \frac{a-b\sqrt{2}}{a^2-2b^2},
+\]
+and rejects zero.
+
+The implementation deliberately does not define projective order or
+breakpoint membership.  A \texttt{NumberFieldDomain(Qsqrt2Backend())} still
+requires explicit embedding/order and breakpoint policy objects, and the
+generic throwing methods remain in force for those unsettled policies.

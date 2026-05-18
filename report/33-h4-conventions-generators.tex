@@ -1,0 +1,54 @@
+\section{\texorpdfstring{$H4$ Conventions and Generators}{H4 Conventions and Generators}}
+
+Bead \texttt{thompson-group-yx3.2} fixes project conventions for the q=4
+Hecke track before any implementation.  The source convention remains
+Short--Walker's upper-half-plane Hecke group \(G_q\):
+\(\sigma(z)=-1/z\), \(\tau_q(z)=z+\lambda_q\), and
+\(\lambda_q=2\cos(\pi/q)\)
+\texttt{references/papers/ShortWalker2016-geodesic-rosen-continued-fractions-arxiv.pdf},
+p. 1.  For q=4, Besbes--Hbaib--Jellali record
+\(\lambda_4=\sqrt{2}\)
+\texttt{references/papers/BesbesHbaibJellali2024-quasi-periodic-rosen-continued-fractions-springer.pdf},
+pp. 1--2.
+
+The project matrix convention is still
+\(\begin{pmatrix}a&b\\c&d\end{pmatrix} \cdot z=(az+b)/(cz+d)\), with
+matrix multiplication read as left factor after right factor as a function
+\(\texttt{CONVENTIONS.md}\).  Therefore the q=4 Hecke generators are represented
+exactly by
+\[
+  S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&\sqrt{2}\\0&1\end{pmatrix}.
+\]
+Their entries lie in \(\mathbb Z[\sqrt2]\), which the archived Milne source
+grounds as \(\mathcal O_{\mathbb Q(\sqrt{2})}\)
+\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Example 2.41.  Locally,
+\[
+  S^2=-I,\qquad (TS)^4=-I,
+\]
+so the corresponding projective classes satisfy the q=4 instance of
+Short--Walker's relation \(\sigma^2=(\tau\sigma)^q=I\).  This also fixes the
+translation from Short--Walker's \(\rho=\tau\sigma\): in code notation it is
+\(T*S\), not \(S*T\).
+
+The exact computational and mathematical model for this track is the upper
+half-plane/projective-matrix model.  For figures in the Poincare disk, use the
+display map specified by Short--Walker,
+\[
+  \psi_q(z)=\frac{z-e^{\pi i/q}}{z-e^{-\pi i/q}},
+\]
+which they introduce when transferring \(F_q\) to the unit disk
+\texttt{references/papers/ShortWalker2016-geodesic-rosen-continued-fractions-arxiv.pdf},
+pp. 8--9.  For this track, specialize to \(q=4\).  Disk coordinates are
+display coordinates and must not decide exact equality, group laws, or
+breakpoint membership.
+
+Use \(\mathrm{PPH4}\) only as project-local conjectural shorthand for a future
+piecewise group with H4 pieces and a separately specified Hecke/Farey
+breakpoint policy.  The sourced tessellation-preserving object is
+\(H4=\langle S,T\rangle\), acting on Short--Walker's \(F_4\) tessellation.
+The ambient exact \(\mathrm{PSL}_2(\mathbb Z[\sqrt{2}])\) matrix layer contains
+these generator representatives, but no local theorem currently says that
+arbitrary ambient matrices preserve the Short--Walker tessellation or yield a
+Thompson-style group.

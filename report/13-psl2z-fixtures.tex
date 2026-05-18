@@ -1,0 +1,15 @@
+\section{\texorpdfstring{\(PSL_2(\mathbb Z)\)}{PSL2Z} Generator Fixtures}
+
+The source-backed generator fixtures are \texttt{psl2z\_a()} and
+\texttt{psl2z\_b()}.  They encode the matrices used by Fossas:
+\[
+  a=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  b=\begin{pmatrix}0&-1\\1&1\end{pmatrix}.
+\]
+
+The local citation is
+\texttt{references/text/Fossas2010-section2-ppsl2z-subgroup-T.tex:1-19}.
+The fixture layer stores the displayed integer tuples separately from the
+projective elements, because \texttt{PSL2Element} normalizes representatives
+modulo sign.  The tests verify the displayed matrices, center equivalence of
+the stored representatives, and the relations \(a^2=1\) and \(b^3=1\).

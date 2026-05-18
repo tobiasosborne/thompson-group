@@ -1,0 +1,78 @@
+\section{\texorpdfstring{$H4$ and $\mathrm{PPH4}$ Conjecture Status}{H4 and PPH4 Conjecture Status}}
+
+Bead \texttt{thompson-group-yx3.6} summarizes the q=4 Hecke track after
+beads \texttt{yx3.1}--\texttt{yx3.5}.  There are four separate evidence
+layers, and only the last one is conjectural.
+
+\paragraph{Source-backed layer.}
+Short--Walker define the Hecke group \(G_q\) by
+\(\sigma(z)=-1/z\), \(\tau_q(z)=z+\lambda_q\), and
+\(\lambda_q=2\cos(\pi/q)\), with relation
+\(\sigma^2=(\tau\sigma)^q=I\)
+\texttt{report/32-h4-source-ground-truth.tex:4-16}.  For \(q=4\),
+Besbes--Hbaib--Jellali record \(\lambda_4=\sqrt2\)
+\texttt{report/32-h4-source-ground-truth.tex:17-22}.  Short--Walker also
+supply the \(\Gamma_q\) ideal \(q\)-gon tessellation, the Farey graph
+\(F_q\), the vertex interpretation as \(G_q\)-orbit/parabolic fixed points,
+and the disk display map \(\psi_q\)
+\texttt{report/32-h4-source-ground-truth.tex:23-33} and
+\texttt{report/33-h4-conventions-generators.tex:30-41}.  Thus the current
+source-backed q=4 geometry is the H4 action on the Short--Walker
+\(\Gamma_4\) ideal-square/Farey tessellation.
+
+\paragraph{Exact computational layer.}
+The executable H4 model uses
+\[
+  S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&\sqrt2\\0&1\end{pmatrix},\qquad
+  \rho=TS
+\]
+over \(\mathbb Z[\sqrt2]\), with the project product convention fixed in
+\texttt{CONVENTIONS.md}.  The tests assert determinant one, \(S^2=1\) and
+\((TS)^4=1\) projectively, raw \((TS)^4=-I\), and basic point actions
+\texttt{report/34-h4-exact-generator-fixtures.tex:4-29} and
+\texttt{test/h4\_hecke\_fixtures\_test.jl}.  The exact base tile is
+\[
+  \infty,\quad 0,\quad \sqrt2/2,\quad \sqrt2,
+\]
+and the side-neighbor enumeration uses
+\((TS)^iS(TS)^{-i}\), \(i=0,1,2,3\)
+\texttt{report/35-h4-tessellation-tikz.tex:18-43}.  The exact generator
+image tiles are \(S(P)=(0,\infty,-\sqrt2,-\sqrt2/2)\) and
+\(T(P)=(\infty,\sqrt2,3\sqrt2/2,2\sqrt2)\)
+\texttt{report/36-h4-generator-action-figures.tex:14-28}.
+
+\paragraph{Numerical display layer.}
+The TikZ assets are display artifacts only.  Both
+\texttt{scripts/generate\_h4\_tessellation.jl} and
+\texttt{scripts/generate\_h4\_generator\_actions.jl} compute exact
+\(\mathbb Q(\sqrt2)\) vertices first, then sample geodesics numerically
+through Short--Walker's \(\psi_4\) disk map.  Equality, cyclic order,
+breakpoint membership, and group laws are not decided by disk coordinates
+\texttt{report/35-h4-tessellation-tikz.tex:44-59} and
+\texttt{report/36-h4-generator-action-figures.tex:29-49}.
+
+\paragraph{Conjectural PPH4 layer.}
+The most plausible Thompson-style candidate is a group of piecewise H4
+boundary homeomorphisms preserving the Short--Walker \(F_4\) tessellation
+structure after finite refinement.  A candidate element should have finitely
+many pieces, each piece should agree with an element of
+\(H4=\langle S,T\rangle\), and breakpoints should be cusps/vertices in the
+\(G_4\)-orbit of \(\infty\).  This is only a working conjecture: no local
+proof yet gives closure under composition, a normal form, or an isomorphism
+with a known Thompson/Ptolemy-like group.  The ambient
+\(\mathrm{PSL}_2(\mathbb Z[\sqrt2])\) layer should remain excluded unless a
+separate source or proof shows that the chosen ambient elements preserve the
+same tessellation/breakpoint policy
+\texttt{CONVENTIONS.md:171-178}.
+
+\paragraph{Next proof obligations.}
+The next beads should define the finite combinatorial model, specify the cusp
+and breakpoint policy, formulate allowed prefix/replacement moves, prove
+closure under composition, and then seek a normal form or cell-complex model.
+The literature comparison must be sourced before being used: the local Imbert
+chapter supports the classical Ptolemy/Thompson comparison
+\texttt{report/17-imbert-acquisition-status.tex}, while
+Funar--Kapoudjian--Sergiescu 2011 is only registered as a future source for
+asymptotically rigid Thompson-type comparisons
+\texttt{references/manifest/SOURCES.md:175-184}.

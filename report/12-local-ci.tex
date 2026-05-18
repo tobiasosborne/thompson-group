@@ -1,0 +1,14 @@
+\section{Local CI Gates}
+
+The default local validation command for computational work is now
+\texttt{scripts/check\_all.sh}.  This script checks project-authored file
+lengths, scans for non-ASCII text, runs the Julia package tests, and then
+builds the report through \texttt{scripts/check\_report.sh}.
+
+The line-count ceiling is set to 220 lines.  This enforces the project's
+roughly-200-line sharding target while allowing small amounts of index and
+header overhead.
+
+The report-specific gate remains \texttt{scripts/check\_report.sh}; it checks
+the report shards and compiles \texttt{report.tex} into
+\texttt{build/report/report.pdf}.  No remote CI workflow is introduced.

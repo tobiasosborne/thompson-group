@@ -1,0 +1,33 @@
+\section{\texorpdfstring{$H4$ Exact Generator Fixtures}{H4 Exact Generator Fixtures}}
+
+Bead \texttt{thompson-group-yx3.3} makes the q=4 generator conventions from
+the preceding H4 convention shard executable in Julia.  The code
+adds \texttt{src/h4\_hecke.jl}, included by
+\texttt{src/ThompsonGroup.jl}, with a focused exact domain helper
+\texttt{h4\_domain()} and the matrices
+\[
+  S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&\sqrt{2}\\0&1\end{pmatrix},\qquad
+  \rho=TS=\begin{pmatrix}\sqrt{2}&-1\\1&0\end{pmatrix}.
+\]
+The source provenance is recorded in
+\texttt{H4\_GENERATOR\_SOURCE}.  It points to the local convention shard and
+to the archived Short--Walker and Besbes--Hbaib--Jellali PDFs used there:
+\texttt{report/33-h4-conventions-generators.tex:4-38},
+\texttt{references/papers/ShortWalker2016-geodesic-rosen-continued-fractions-arxiv.pdf},
+p. 1, and
+\texttt{references/papers/BesbesHbaibJellali2024-quasi-periodic-rosen-continued-fractions-springer.pdf},
+pp. 1--2.
+
+The executable checks are in
+\texttt{test/h4\_hecke\_fixtures\_test.jl}.  They assert exact determinant-one
+matrices over the existing \(\mathbb Z[\sqrt2]\) backend, the projective
+relations \(S^2=1\) and \((TS)^4=1\), and the raw matrix computation
+\((TS)^4=-I\) before quotienting by the center.  The same tests check the
+basic projective actions \(T(0)=\sqrt2\), \(T(\infty)=\infty\),
+\(S(1)=-1\), \(S(0)=\infty\), and \(S(\infty)=0\).
+
+This is only an exact fixture layer for the sourced q=4 Hecke generators.
+It keeps \(H4=\langle S,T\rangle\) separate from the ambient
+\(\mathrm{PSL}_2(\mathbb Z[\sqrt2])\) layer and does not assert that arbitrary
+ambient matrices preserve the Short--Walker tessellation.

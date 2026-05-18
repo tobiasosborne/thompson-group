@@ -1,0 +1,40 @@
+\section{Computational Representation Plan}
+
+The computational representation should be generic from the start. The base
+\(PPSL_2(\mathbb Z)\) implementation should be an instance of a design whose
+core layers are:
+\[
+\text{domain policy}
+\to \text{projective points}
+\to PSL_2\text{ elements}
+\to \text{cyclic partitions}
+\to \text{piecewise projective maps}.
+\]
+
+The initial implementation target is exact arithmetic over \(\mathbb Z\) and
+\(\mathbb Q\), with a later path to algebraic number fields through an explicit
+domain interface. Equality, continuity, determinant checks, and group laws
+must be exact. Numerical embeddings are only for plotting, debugging, or order
+policies that explicitly choose an embedding.
+
+\subsection{Milestone Beads}
+
+The granular steps are registered as child beads of
+\texttt{thompson-group-pnk}:
+\begin{enumerate}
+  \item \texttt{thompson-group-pnk.1}: write the design note.
+  \item \texttt{thompson-group-pnk.2}: add glossary and conventions.
+  \item \texttt{thompson-group-pnk.3}: scaffold the Julia package and tests.
+  \item \texttt{thompson-group-pnk.4}: define the exact domain interface.
+  \item \texttt{thompson-group-pnk.5}: implement the \(\mathbb Z\) domain.
+  \item \texttt{thompson-group-pnk.6}: implement projective points.
+  \item \texttt{thompson-group-pnk.7}: implement \(PSL_2\) elements.
+  \item \texttt{thompson-group-pnk.8}: implement cyclic partitions.
+  \item \texttt{thompson-group-pnk.9}: validate piecewise maps.
+  \item \texttt{thompson-group-pnk.10}: implement group operations.
+  \item \texttt{thompson-group-pnk.11}: add \(PSL_2(\mathbb Z)\) fixtures.
+  \item \texttt{thompson-group-pnk.12}: add Fossas's \(B\)-preimage fixture.
+  \item \texttt{thompson-group-pnk.13}: add optional numerical display.
+  \item \texttt{thompson-group-pnk.14}: define number-field extension points.
+  \item \texttt{thompson-group-pnk.15}: add test gates and local CI commands.
+\end{enumerate}

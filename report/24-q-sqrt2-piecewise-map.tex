@@ -1,0 +1,40 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ Piecewise Map Fixture}{Q(sqrt2) Piecewise Map Fixture}}
+
+Bead \texttt{thompson-group-87x.6} validates the existing piecewise-projective
+machinery over the exact \texttt{Qsqrt2} domain. The checked example uses the
+source partition
+\[
+0 < 1 < \sqrt{2} < \infty
+\]
+under \texttt{PositiveSqrt2Order}. Each interval carries the same
+determinant-one translation
+\[
+\begin{pmatrix}
+1 & 1+\sqrt{2}\\
+0 & 1
+\end{pmatrix}.
+\]
+The constructor therefore tests exact continuity across a multi-interval
+partition while still producing the nontrivial image partition
+\[
+1+\sqrt{2} < 2+\sqrt{2} < 1+2\sqrt{2} < \infty .
+\]
+
+The finite \texttt{ExplicitQsqrt2Breakpoints} policy is intentionally
+expanded only by the points needed for the refinement and identity-composition
+fixtures:
+\[
+-1-\sqrt{2},\quad -\sqrt{2},\quad -1.
+\]
+These map under translation to existing source breakpoints. This keeps the
+experiment honest: the code can validate selected algebraic breakpoints, but
+it does not assert a canonical breakpoint set for algebraic integers.
+
+The test shard \texttt{test/q\_sqrt2\_piecewise\_map\_test.jl} verifies
+source and image partitions, exact action on finite points and \(\infty\),
+rejection of a discontinuous piece replacement, refinement by a whitelisted
+preimage, rejection of refinement by a non-whitelisted point, and both left
+and right composition with an identity piecewise map. Thus the generic
+\texttt{CyclicPartition}, \texttt{PiecewiseProjectiveMap},
+\texttt{refine\_partition}, \texttt{refine\_map}, and \texttt{compose} paths
+now have a nontrivial algebraic-number-field fixture.

@@ -1,0 +1,46 @@
+\section{\texorpdfstring{$\mathrm{PSL}_2(\mathcal O_K)$ Exact-Action Contracts}{PSL2 OK Exact-Action Contracts}}
+
+Bead \texttt{thompson-group-6gp.2} records a conservative boundary between
+exact algebraic action and open Thompson-like structure.  The source-backed
+layer is now: Milne defines \(\mathcal O_K\) as the integral closure of
+\(\mathbb Z\) in a number field; Blunck--Havlicek define the projective line
+\(\mathbb P(R)\) as the \(\mathrm{GL}_2(R)\)-orbit of \(R(1,0)\), with
+admissible-pair coordinates and compatibility under ring homomorphisms; and
+Fossas supplies the fractional-linear formula in the base
+\(\mathrm{PSL}_2(\mathbb Z)\) setting
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Definition 2.5;
+\texttt{references/source/BlunckHavlicek2000-projective-representations-I-arxiv-source.tex.gz},
+lines 188--210, 221--226, and 379--404;
+\texttt{references/text/Fossas2010-section2-ppsl2z-subgroup-T.tex},
+lines 69--75).
+
+The project now uses a working quotient convention for exact-action
+contracts only:
+\[
+\mathrm{PSL}_2(\mathcal O_K)
+  := \mathrm{SL}_2(\mathcal O_K)/
+     \{\hbox{scalar matrices in }\mathrm{SL}_2(\mathcal O_K)\}.
+\]
+This is explicitly a project convention needing later source or proof review,
+not a theorem about arbitrary algebraic-integer rings.  The local algebraic
+check is only that determinant-one matrices over a commutative domain act
+exactly on homogeneous projective points over the fraction field, and that a
+scalar matrix in \(\mathrm{SL}_2(\mathcal O_K)\) acts trivially on projective
+classes.
+
+The note
+\texttt{notes/003-psl2-ok-exact-action-conjectures.md} gives the contract map:
+\texttt{ProjectivePoint} remains a homogeneous exact point over \(K\);
+\texttt{PSL2Element} remains an exact determinant-one matrix class modulo the
+active scalar center; \texttt{NumberFieldDomain} must provide exact arithmetic
+and explicit policy objects; and real embedding order is a separate policy,
+grounded only by Milne's Archimedean embedding package
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Theorem 4.3 and Proposition 4.26).
+
+The open choices are unchanged and should block theorem prose about
+\(\operatorname{PPSL}(2,\mathcal O_K)\): a breakpoint set, a topology or
+circle model, whether to use one or all Archimedean embeddings, and a finite
+combinatorial model analogous to the Farey/question-mark machinery in the
+\(\mathbb Z\) proof.

@@ -1,0 +1,28 @@
+\section{\texorpdfstring{$Q(\sqrt{2})$ PSL2 Fixtures}{Qsqrt2 PSL2 Fixtures}}
+
+Bead \texttt{thompson-group-87x.5} adds determinant-one PSL2 fixtures over the
+explicit \texttt{Zsqrt2} coefficient order.  This is a checked computation
+layer, not a piecewise-map implementation and not a canonical algebraic
+breakpoint claim.
+
+The fixture test uses \(\alpha = 1+\sqrt{2}\) and the matrices
+\[
+  T_\alpha =
+  \begin{pmatrix}1&\alpha\\0&1\end{pmatrix},
+  \qquad
+  L_\alpha =
+  \begin{pmatrix}1&0\\\alpha&1\end{pmatrix},
+  \qquad
+  T_\alpha L_\alpha =
+  \begin{pmatrix}1+\alpha^2&\alpha\\\alpha&1\end{pmatrix}.
+\]
+The product order is the project convention recorded in
+\texttt{CONVENTIONS.md}: \texttt{left * right} acts as \texttt{left} after
+\texttt{right}.
+
+The tests in \texttt{test/q\_sqrt2\_psl2\_fixtures\_test.jl} check exact
+determinants, inverse identities, matrix products, projective-center
+normalization, rejection of fraction-field matrix entries, and action on
+affine points and infinity.  These checks show that the generic projective
+matrix layer works over the exact \(Q(\sqrt{2})\) backend before the separate
+piecewise-map bead starts.

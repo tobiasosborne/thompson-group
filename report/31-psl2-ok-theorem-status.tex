@@ -1,0 +1,51 @@
+\section{\texorpdfstring{$\mathrm{PSL}_2(\mathcal O_K)$ Theorem Status}{PSL2OK Theorem Status}}
+
+Bead \texttt{thompson-group-2ho} closes the exact-action track with a
+status synthesis, not a new theorem.  The positive result is the conditional
+contract proved in
+\texttt{notes/004-generic-psl2-domain-contract-proof.md}: for any compliant
+\texttt{NumberFieldDomain} backend, determinant-one matrices over the
+coefficient ring act exactly on homogeneous projective points over the
+fraction field \(K\).  The backend must supply exact arithmetic, determinant
+and inverse operations, projective normalization, determinant-one rejection,
+and scalar-center normalization/equivalence.  Under those obligations,
+\texttt{PSL2Element} multiplication, inverse action, and action on
+\texttt{ProjectivePoint} classes follow from the local commutative-ring
+calculation summarized in
+\texttt{report/28-generic-psl2-domain-contract-proof.tex}.
+
+This statement is intentionally only a project proof contract.  The working
+exact-action convention is \(\mathrm{SL}_2(\mathcal O_K)\) modulo scalar
+matrices in \(\mathrm{SL}_2(\mathcal O_K)\), as recorded in
+\texttt{CONVENTIONS.md} and
+\texttt{notes/003-psl2-ok-exact-action-conjectures.md}.  It is not being
+promoted here to an external literature theorem about all uses of the
+notation \(\mathrm{PSL}_2(\mathcal O_K)\).
+
+The contract is computationally checked in two exact quadratic-field
+instances.  The \texttt{Qsqrt2} tests include product/action compatibility,
+inverse action, scalar-center action, center-normalized equality,
+determinant-one rejection, and projective points including \(\infty\).  The
+\texttt{Qsqrt5} backend adds the \(\mathbb Z[\phi]\) integral-basis case and
+checks exact arithmetic, determinant-one rejection, center normalization,
+product/action compatibility, inverse action, exact positive-embedding
+order, and explicit finite breakpoint membership; see
+\texttt{report/29-q-sqrt5-second-backend.tex}.
+
+The endpoint is negative for any current Thompson-like
+\(\operatorname{PPSL}(2,\mathcal O_K)\) theorem.  The breakpoint analysis in
+\texttt{notes/005-psl2-ok-breakpoint-closure.md} and
+\texttt{report/30-psl2-ok-breakpoint-closure.tex} shows that finite explicit
+whitelists are not action-closed unless image points are inserted.  All
+homogeneous \(\mathbb P^1(K)\) is algebraically closed under the exact action
+contract, and Blunck--Havlicek \(\mathbb P(\mathcal O_K)\) is source-backed
+as a projective line over the ring, but neither choice supplies by itself a
+sourced ordered circle, topology, or finite Thompson-like subdivision
+calculus.  Breakpoint policy, topology/circle model, embedding policy, and
+finite combinatorics remain unresolved.
+
+The final status is: conditional exact
+\(\mathrm{PSL}_2(\mathcal O_K)\) homogeneous projective action is proved for
+compliant backends and checked for \texttt{Qsqrt2} and \texttt{Qsqrt5}; a
+general \(\operatorname{PPSL}(2,\mathcal O_K)\) or Thompson-like theorem is
+still blocked.

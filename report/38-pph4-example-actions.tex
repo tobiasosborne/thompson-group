@@ -1,0 +1,68 @@
+\section{\texorpdfstring{Concrete PPH4 Example Actions}{Concrete PPH4 Example Actions}}
+
+Bead \texttt{thompson-group-95l} records two concrete experimental PPH4
+elements.  They are not new theorems about the full conjectural group; they
+are exact piecewise-H4 boundary maps satisfying the validation contract from
+\texttt{report/10-piecewise-projective-map-validation.tex}.  Let
+\[
+  S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&\sqrt2\\0&1\end{pmatrix},\qquad t=T^{-1}.
+\]
+Both examples use the six-cusp cyclic partition
+\[
+  C=\left(-\sqrt2,-\frac{\sqrt2}{2},0,\frac{\sqrt2}{2},
+      \sqrt2,\infty\right).
+\]
+Intervals below use the project convention: the interval starts at the cusp
+shown and ends at the next cusp in cyclic order.
+
+\[
+\begin{array}{c|c|c}
+\multicolumn{3}{c}{\alpha}\\
+\text{source interval} & \text{H4 word} & \text{endpoint images}\\ \hline
+\lbrack-\sqrt2,-\sqrt2/2) & T & 0,\sqrt2/2\\
+\lbrack-\sqrt2/2,0) & T & \sqrt2/2,\sqrt2\\
+\lbrack0,\sqrt2/2) & StSt & \sqrt2,\infty\\
+\lbrack\sqrt2/2,\sqrt2) & STS & \infty,-\sqrt2\\
+\lbrack\sqrt2,\infty) & STS & -\sqrt2,-\sqrt2/2\\
+\lbrack\infty,-\sqrt2) & STST & -\sqrt2/2,0
+\end{array}
+\]
+
+\[
+\begin{array}{c|c|c}
+\multicolumn{3}{c}{\beta}\\
+\text{source interval} & \text{H4 word} & \text{endpoint images}\\ \hline
+\lbrack-\sqrt2,-\sqrt2/2) & tS & -\sqrt2/2,0\\
+\lbrack-\sqrt2/2,0) & TST & 0,\sqrt2/2\\
+\lbrack0,\sqrt2/2) & St & \sqrt2/2,\sqrt2\\
+\lbrack\sqrt2/2,\sqrt2) & St & \sqrt2,\infty\\
+\lbrack\sqrt2,\infty) & tSt & \infty,-\sqrt2\\
+\lbrack\infty,-\sqrt2) & tS & -\sqrt2,-\sqrt2/2
+\end{array}
+\]
+
+The implementation in \texttt{src/pph4\_examples.jl} constructs these words
+inside \(\langle S,T\rangle\), then asks the exact
+\texttt{PiecewiseProjectiveMap} constructor to check continuity and cyclic
+order.  The tests assert that both maps preserve the same six-cusp set and
+coalesce to four pieces, so neither is represented by a single H4 element on
+this partition.
+
+\begin{figure}[ht]
+\centering
+\input{report/figures/pph4-example-actions.tikz}
+\caption{Before/after \(\psi_4\)-disk displays for the experimental
+piecewise-H4 maps \(\alpha\) and \(\beta\).  The left panels show the sourced
+depth-two q=4 H4 tessellation neighborhood with the six-cusp control graph.
+The right panels show the exact image of that finite tessellation graph under
+the named piecewise map, with the original neighborhood left as a pale
+reference.}
+\end{figure}
+
+The same bead raises the deterministic geodesic sampling in the H4 TikZ
+renderers from 18 to 48 points per edge.  This is only a display change; all
+algebraic statements remain the exact \(\mathbb Q(\sqrt2)\) computations
+above.  The checked-in asset is
+\texttt{report/figures/pph4-example-actions.tikz}, reproduced by
+\texttt{scripts/check\_all.sh}.

@@ -1,0 +1,64 @@
+\section{\texorpdfstring{Ground Truth for $\mathcal O_K$}{Ground Truth for OK}}
+
+Bead \texttt{thompson-group-6gp.1} archives the first local source layer for
+general algebraic-number experiments.  The sources support arithmetic
+infrastructure only; they do not define a Thompson-like group over
+\(\mathcal O_K\).
+
+Milne defines the ring of integers of a number field as the integral closure
+of \(\mathbb Z\), proves that it is a finitely generated \(\mathbb Z\)-module,
+and names a \(\mathbb Z\)-basis of it an integral basis
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Definition 2.5, Corollary 2.30, Definition 2.32).
+Milne also gives the exact trace and norm as trace and determinant of
+multiplication and, in the separable case, as sums and products over
+embeddings
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+pp. 31--32).
+For \(K=\mathbb Q(\sqrt m)\) with \(m\) square-free and
+\(m \equiv 2,3 \pmod 4\), Milne's quadratic example gives integral basis
+\(\{1,\sqrt m\}\); this grounds the project convention that
+\(\mathbb Z[\sqrt2]\) is the full ring of integers in
+\(\mathbb Q(\sqrt2)\)
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Example 2.41).
+In the same example, for square-free \(m\equiv 1\pmod 4\), Milne gives the
+integral basis \(\{1,(1+\sqrt m)/2\}\).  The case \(m=5\) grounds the
+\(Q(\sqrt5)\) backend convention \(\phi=(1+\sqrt5)/2\) and
+\(\mathcal O_{\mathbb Q(\sqrt5)}=\mathbb Z[\phi]\)
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Example 2.41).
+
+For ordering and numerical display, Milne records the Archimedean embedding
+package: if \(K\) has \(r\) real embeddings and \(2s\) nonreal complex
+embeddings, then \(K\otimes_{\mathbb Q}\mathbb R \simeq \mathbb R^r\times
+\mathbb C^s\), and the map
+\(\sigma:K\to\mathbb R^r\times\mathbb C^s\) sends an element to its chosen
+real embeddings and one representative from each complex-conjugate pair
+(\texttt{references/papers/Milne2020-algebraic-number-theory-v3-08.pdf},
+Theorem 4.3 and Proposition 4.26).
+This justifies explicit embedding/order policies, not a canonical order for
+every number field.
+
+Blunck--Havlicek define the projective line over a unital ring \(R\) as the
+\(\mathrm{GL}_2(R)\)-orbit of \(R(1,0)\), equivalently by admissible pairs
+when points are written in coordinates; for commutative rings, admissibility
+and unimodularity coincide
+(\texttt{references/papers/BlunckHavlicek2000-projective-representations-I-arxiv.pdf},
+Section 2).
+They also define the distant relation and prove compatibility of projective
+line maps induced by unital ring homomorphisms with the
+\(\mathrm{GL}_2(R)\)-action
+(\texttt{references/papers/BlunckHavlicek2000-projective-representations-I-arxiv.pdf},
+Remark 2.6 and Proposition 3.1).
+
+Morris supplies the arithmetic-group context: \(\mathrm{SL}(n,\mathbb Z)\)
+is the prototypical arithmetic group, and for a number field \(F\) with ring
+of integers \(\mathcal O\), \(G(\mathcal O)\) embeds as an arithmetic lattice
+in the product over Archimedean places
+(\texttt{references/papers/Morris2015-introduction-to-arithmetic-groups.pdf},
+Appendix C, especially C1.2--C1.5).
+Thus \(\mathrm{SL}_2(\mathcal O_K)\) is now grounded as arithmetic-group
+notation.  A general project-local \(\mathrm{PSL}_2(\mathcal O_K)\)
+convention still needs a precise source or an explicit quotient convention
+before theorem statements use it.

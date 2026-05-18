@@ -1,0 +1,17 @@
+\section{Number-Field Domain Extension Points}
+
+\texttt{NumberFieldDomain} is an implementation stub for future algebraic
+number-field experiments.  It carries a backend object, an explicit
+\texttt{EmbeddingOrderPolicy}, and an explicit \texttt{BreakpointPolicy}.
+No default embedding, order, or breakpoint set is supplied.
+
+The type is a subtype of \texttt{DomainPolicy}, but it does not implement the
+arithmetic interface by itself.  Backend-specific code must still provide
+coefficient and fraction types, exact equality, determinant and inverse,
+projective normalization, center normalization, projective order, and
+breakpoint membership.
+
+The constructor rejects missing order and breakpoint policies.  This keeps the
+current codebase honest: the generic projective and piecewise-map layers are
+ready for algebraic-number backends, but no Thompson-like algebraic-number
+group has been defined by default.

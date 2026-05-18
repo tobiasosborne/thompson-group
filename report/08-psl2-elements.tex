@@ -1,0 +1,29 @@
+\section{\texorpdfstring{\(PSL_2\)}{PSL2} Elements}
+
+The next layer is \texttt{PSL2Element}, an exact determinant-one projective
+matrix class.  A representative
+\[
+  \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\]
+acts on homogeneous projective coordinates by
+\[
+  (x:y) \mapsto (ax+by:cx+dy).
+\]
+
+The constructor delegates determinant checking and center normalization to
+the active domain through \texttt{normalize\_psl2\_matrix}.  In the
+\(\mathbb{Z}\) domain, entries are coerced to \texttt{BigInt} and the sign is
+chosen so that the first nonzero entry is positive.  Thus a matrix and its
+negative have the same stored representative.
+
+Composition is standard matrix multiplication.  In code, \texttt{left *
+right} means \texttt{left} after \texttt{right} on \(RP^1\), matching the
+project convention for function composition.
+
+The base tests include Fossas's generators
+\[
+  a=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+  b=\begin{pmatrix}0&-1\\1&1\end{pmatrix},
+\]
+checking the projective relations \(a^2=1\) and \(b^3=1\), action on finite
+points and \(\infty\), inverse laws, and equality modulo sign.
