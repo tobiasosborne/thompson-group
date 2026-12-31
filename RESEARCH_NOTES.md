@@ -141,3 +141,12 @@
   display convention, but the disk coordinates remain numerical display data
   only.
 - Rosen 1954 original Duke paper still needs lawful local acquisition.
+- Unit-mediant subdivision over real quadratic `O_K`
+  (`notes/007-unimodular-subdivision-status.md`, bead `thompson-group-1m8`):
+  does `Q(sqrt29)` (unit trace 5) have a unimodular polygon with two
+  triangulations? Any example has at least 30 vertices by the delegate bound.
+- Same track: is the full common-refinement (Ore) property true for
+  arbitrary triangulated polygons over `Z[sqrt2]`, `Z[phi]`, and
+  `Z[(1+sqrt13)/2]`? Only root triangles on one edge are handled so far.
+- Same track: independent review (gate R) of the delegate proofs archived in
+  `notes/009`-`notes/011` is outstanding; see the gate table in `notes/007`.

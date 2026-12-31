@@ -1,6 +1,7 @@
 # SOURCES
 
 Retrieved on 2026-05-17 unless noted. Hashes are SHA256.
+Continued in `references/manifest/SOURCES-002.md`.
 
 ## Base-Case Sources
 

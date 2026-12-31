@@ -5,6 +5,7 @@ Keep each shard near 200 lines and cite local sources or checked commands.
 
 Current shards:
 
+- `020-quadratic-unit-polygons.md`
 - `019-q-sqrt5-second-backend.md`
 - `018-q-sqrt2-compose-specialization.md`
 - `017-q-sqrt2-piecewise-map.md`

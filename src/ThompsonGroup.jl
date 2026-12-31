@@ -41,6 +41,7 @@ export NumericalPiecewiseData, numerical_projective_coordinates
 export numerical_affine_coordinate, numerical_psl2_matrix
 export numerical_image_coordinate, numerical_breakpoints
 export numerical_piece_matrices, numerical_piecewise_data
+export QuadraticUnitPolygons
 
 const DESIGN_BEAD = "thompson-group-pnk.1"
 const VOCABULARY_BEAD = "thompson-group-pnk.2"
@@ -65,6 +66,7 @@ include("piecewise_projective_map.jl")
 include("piecewise_group_operations.jl")
 include("fossas_fixtures.jl")
 include("numerical_display.jl")
+include("quadratic_unit_polygons.jl")
 
 """
     vocabulary()

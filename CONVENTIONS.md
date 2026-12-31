@@ -202,6 +202,14 @@ but it must not decide equality, continuity, cyclic order, breakpoint
 membership, determinant normalization, or group laws. Algebraic-number
 experiments must pass an explicit embedding function.
 
+## Unimodular Polygons
+
+For the real-quadratic subdivision track a cusp is a column `(p, q)` over
+`O_K` up to units, `infty = (1, 0)`, in the embedding with `sqrt D > 0`;
+`det(u, v) = u_1 v_2 - u_2 v_1`; polygon vertices are listed in increasing
+cyclic order. Unit determinants of either sign are allowed, so the acting
+group is `GL_2(O_K)` modulo scalars. Details: `notes/008`.
+
 ## Notation
 
 - Use `PSL_2(Z)`, `PPSL_2(Z)`, `RP^1`, and `infty` in ASCII notes.

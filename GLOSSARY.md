@@ -2,7 +2,7 @@
 
 Every mathematical term here or in an indexed shard must be backed by a local
 source. Add new terms before using them in notes, code, or proofs.
-Shards: `docs/glossary/001-algebraic-number-ground-truth.md`; `docs/glossary/002-q-sqrt5-backend.md`; `docs/glossary/003-h4-hecke-ground-truth.md`.
+Shards: `docs/glossary/001-algebraic-number-ground-truth.md`; `docs/glossary/002-q-sqrt5-backend.md`; `docs/glossary/003-h4-hecke-ground-truth.md`; `docs/glossary/004-unimodular-subdivision.md`.
 
 ## Thompson's Group T
 

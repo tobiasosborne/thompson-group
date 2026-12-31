@@ -24,3 +24,14 @@ Forward references:
 - Penner 2023 I/II for spin/universal `P(SL_2(Z))` variants.
 - Funar-Kapoudjian-Sergiescu 2011 for the Ptolemy/Thompson mapping-class
   viewpoint.
+
+## 2026-12-31 Unimodular Subdivision Probe
+
+Added by an AI session agent at the user's request (bead
+`thompson-group-1m8`). `notes/007`, `notes/008`, the glossary shard, the
+`QuadraticUnitPolygons` module and its test, and `report/39` were written by
+the session agent. `notes/009`-`notes/011` and
+`scripts/delegate_unimodular/*.py` are the output of one delegated prover
+(model `gpt-6.3-astra`, reasoning effort xhigh), archived with ASCII
+normalization only. Review status is recorded in `notes/007`; no human
+review has taken place.

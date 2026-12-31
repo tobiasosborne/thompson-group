@@ -1,0 +1,88 @@
+\section{\texorpdfstring{Unit-Mediant Subdivision over Real Quadratic $O_K$}{Unit-Mediant Subdivision over Real Quadratic O\_K}}
+
+Bead \texttt{thompson-group-1m8} probes the ``finite combinatorics'' blocker
+of \texttt{report/31-psl2-ok-theorem-status.tex}: is there an analogue of the
+Farey subdivision calculus for \(O_K\), \(K=\mathbb Q(\sqrt D)\) real
+quadratic?  The candidate is recorded in
+\texttt{notes/007-unimodular-subdivision-status.md}; terms are in
+\texttt{docs/glossary/004-unimodular-subdivision.md}.  No Thompson-like group
+theorem is claimed here.
+
+\paragraph{Objects.}
+A cusp is a column \((p,q)\) over \(O_K\) up to units; an edge \(\{u,v\}\) is
+unimodular if \(\det(u,v)\) is a unit; a unimodular polygon is a cyclically
+ordered list of cusps with unimodular consecutive pairs, in the embedding
+\(\sqrt D>0\).  The cusps unimodular to both ends of an edge are the unit
+mediants \(u+hv\), \(h\) a unit, so each side of an edge carries a family of
+triangles indexed by the powers \(\varepsilon^j\) of the fundamental unit
+\(\varepsilon>1\)
+\texttt{notes/008-unimodular-subdivision-derivations.md}, Section 1.  Let
+\(t=\varepsilon+\varepsilon'\).
+
+\paragraph{Fan lemma.}
+In the chart sending a vertex of a triangulated polygon to \(\infty\), its
+neighbours are integers of \(O_K\) whose successive differences are positive
+units, and two triangulations of one polygon give two lists of positive units
+with equal sums at every vertex (\texttt{notes/008}, Section 2).  Everything
+below is arithmetic of sums of positive units.
+
+\paragraph{Results.}
+\begin{center}
+\begin{tabular}{lll}
+field class & reachability & two triangulations of one polygon \\ \hline
+\(N(\varepsilon)=+1\) & fails & never \\
+\(N(\varepsilon)=-1\), \(t=1\) (\(D=5\)) & holds & yes, square \\
+\(N(\varepsilon)=-1\), \(t=2\) (\(D=2\)) & holds & yes, hexagon \\
+\(N(\varepsilon)=-1\), \(t=3\) (\(D=13\)) & holds & yes, decagon \\
+\(N(\varepsilon)=-1\), \(t=5\) (\(D=29\)) & holds & open, at least 30 vertices \\
+\(N(\varepsilon)=-1\), \(t\ge 6\) & iff \(O_K=\mathbb Z[\varepsilon]\) & never \\
+\end{tabular}
+\end{center}
+Since \(N(\varepsilon)=-1\) forces \(K=\mathbb Q(\sqrt{t^2+4})\), relations
+can exist only for \(D=5,2,13\) and possibly \(29\).
+
+\paragraph{Derived and checked in this repository.}
+For \(N(\varepsilon)=+1\) the norm of a sum of \(k\) positive units is at
+least \(k^2\), so no unit is such a sum with \(k\ge2\) and every polygon has
+at most one triangulation.  For \(N(\varepsilon)=-1\), the identity
+\(1=t\varepsilon^{-1}+\varepsilon^{-2}\) gives relations, the numbers of
+triangles at a vertex in two triangulations agree modulo \(t\), and a polygon
+with two triangulations sharing no diagonal has at least \(2t+2\) vertices
+(\texttt{notes/008}, Sections 3--4).  Over \(\mathbb Z[\sqrt2]\) the hexagon
+\((0,\varepsilon^{-1},\sqrt2/2,\sqrt2,\varepsilon,\infty)\) has exactly two
+triangulations.  Over \(\mathbb Z[(1+\sqrt{13})/2]\), with
+\(\varepsilon^2=3\varepsilon+1\), the decagon
+\[
+  0,\ 1,\ \tfrac{\varepsilon}{\varepsilon-1},\
+  \tfrac{2\varepsilon+1}{\varepsilon+1},\ \tfrac{\varepsilon+1}{2},\
+  \tfrac{\varepsilon^2}{\varepsilon+1},\ \tfrac{2\varepsilon}{\varepsilon-1},\
+  \varepsilon,\ \varepsilon+1,\ \infty
+\]
+is preserved by \(X\mapsto\varepsilon+1-X\) and has exactly two
+triangulations, exchanged by that reflection; one contains the triangle
+\((0,1,\infty)\), the other \((0,\varepsilon,\infty)\)
+(\texttt{notes/008}, Section 5).  Reachability is equivalent to a
+unit-subtractive Euclidean descent and fails when \(N(\varepsilon)=+1\) or
+\(\mathbb Z[\varepsilon]\ne O_K\) (\texttt{notes/008}, Section 6).  The finite
+statements are asserted exactly in
+\texttt{test/quadratic\_unit\_polygons\_test.jl} using
+\texttt{src/quadratic\_unit\_polygons.jl}.
+
+\paragraph{Delegate results.}
+A delegated prover report is archived in \texttt{notes/009}--\texttt{notes/011}.
+Its main theorem, that no polygon has two triangulations when
+\(N(\varepsilon)=-1\) and \(t\ge6\), was checked step by step
+(\texttt{notes/008}, Section 7).  Its other results were read but not
+re-derived: sufficiency of \(N(\varepsilon)=-1\), \(O_K=\mathbb Z[\varepsilon]\)
+for reachability (using Morgan--Rapinchuk--Sury, Theorem 1.1,
+\texttt{references/manifest/SOURCES-002.md}); the bounds \(2t+3\) and, for
+\(t=5\), \(30\); common extensions of any finite family of root triangles for
+\(t=1,2,3\); a directed substitute calculus by chains of bounded determinant
+norm for every real quadratic field; and hexagon-move connectivity over
+\(\mathbb Z[\sqrt2]\) up to 13 vertices by exhaustive computation.
+
+\paragraph{Open.}
+Whether \(D=29\) has a relation polygon; the full common-refinement property
+for arbitrary triangulated polygons, even over \(\mathbb Z[\sqrt2]\); and any
+group-theoretic consequence.  Independent review of all of the above is
+outstanding; the status table with gates is in \texttt{notes/007}.

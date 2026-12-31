@@ -5,6 +5,7 @@ Keep each shard near 200 lines.
 
 Current shards:
 
+- `041-2026-12-31-unimodular-subdivision-real-quadratic.md`
 - `040-2026-05-18-h4-conjecture-status.md`
 - `039-2026-05-18-h4-generator-action-figures.md`
 - `038-2026-05-18-h4-tessellation-tikz.md`
